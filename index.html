@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoPonto — Descarte Sustentável</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>EcoPonto</h1>
+    <span id="status-conexao" class="status online" aria-live="polite">Online</span>
+  </header>
+
+  <main>
+    <div id="status-dados" class="banner-info" hidden></div>
+
+    <!-- TELA 1: INÍCIO -->
+    <section id="inicio" class="tela ativa" aria-labelledby="titulo-inicio">
+      <h2 id="titulo-inicio">Descarte certo, perto de você</h2>
+      <p>Registre, edite e encontre pontos de descarte de lixo eletrônico e materiais recicláveis na sua região.</p>
+      <div class="resumo-card">
+        <p><strong id="total-pontos">0</strong> ponto(s) disponível(is) neste dispositivo.</p>
+      </div>
+      <button type="button" class="primario" data-ir="registrar">Registrar um ponto</button>
+      <button type="button" data-ir="lista">Ver pontos cadastrados</button>
+    </section>
+
+    <!-- TELA 2: REGISTRAR / EDITAR (AÇÃO PRINCIPAL) -->
+    <section id="registrar" class="tela" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Registrar ponto</h2>
+      <form id="form-ponto" novalidate>
+        <input type="hidden" id="ponto-id">
+
+        <label for="nome">Nome do local *
+          <input type="text" id="nome" required maxlength="60" placeholder="Ex.: Ecoponto da Praça">
+        </label>
+        <span id="erro-nome" class="erro-campo" aria-live="polite"></span>
+
+        <label for="tipo">Tipo de material *
+          <select id="tipo" required>
+            <option value="">Selecione</option>
+          </select>
+        </label>
+        <span id="erro-tipo" class="erro-campo" aria-live="polite"></span>
+
+        <label for="obs">Observação (opcional)
+          <textarea id="obs" maxlength="140" rows="2" placeholder="Horário de funcionamento, ponto de referência..."></textarea>
+        </label>
+
+        <fieldset class="grupo-gps">
+          <legend>Localização do ponto *</legend>
+          <button type="button" id="btn-localizar">Usar minha localização atual (GPS)</button>
+          <p id="coords-status" class="info" aria-live="polite">Capture pelo GPS ou informe as coordenadas abaixo.</p>
+
+          <div class="linha-coords">
+            <label for="lat">Latitude *
+              <input type="number" id="lat" step="any" placeholder="-10.885312" required>
+            </label>
+            <label for="lng">Longitude *
+              <input type="number" id="lng" step="any" placeholder="-61.951644" required>
+            </label>
+          </div>
+          <span id="erro-coords" class="erro-campo" aria-live="polite"></span>
+        </fieldset>
+
+        <button type="submit" id="btn-salvar" class="primario">Salvar ponto</button>
+        <button type="button" id="btn-cancelar-edicao" class="secundario" hidden>Cancelar edição</button>
+      </form>
+    </section>
+
+    <!-- TELA 3: LISTAGEM -->
+    <section id="lista" class="tela" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Pontos cadastrados</h2>
+      <label for="filtro">Filtrar por tipo de material
+        <select id="filtro">
+          <option value="">Todos</option>
+        </select>
+      </label>
+      <ul id="pontos"></ul>
+      <p id="vazio" class="info" hidden>Nenhum ponto encontrado para este filtro.</p>
+    </section>
+
+    <!-- TELA 4: SOBRE -->
+    <section id="sobre" class="tela" aria-labelledby="titulo-sobre">
+      <h2 id="titulo-sobre">Sobre o projeto</h2>
+      <p><strong>EcoPonto</strong> é uma aplicação Web móvel desenvolvida para a disciplina de <em>Introdução ao Desenvolvimento para Dispositivos Móveis</em> (Afya Centro Universitário — Ji-Paraná/RO).</p>
+      <p><strong>Integrantes do grupo:</strong><br>
+        Chrystian Manuel Fernández León<br>
+        Guilherme Pereira Godinho
+      </p>
+      <p><strong>Finalidade e Privacidade:</strong> Aplicação de caráter exclusivamente acadêmico. A geolocalização é acionada somente mediante clique e autorização do usuário (LGPD, Lei nº 13.709/2018). Nenhum dado pessoal é coletado ou enviado a servidores externos; os registros permanecem no <code>localStorage</code> do dispositivo.</p>
+      <button type="button" id="btn-restaurar-exemplos" class="secundario">Restaurar pontos de exemplo</button>
+    </section>
+  </main>
+
+  <nav class="menu" aria-label="Navegação principal">
+    <button type="button" data-ir="inicio" class="ativo">Início</button>
+    <button type="button" data-ir="registrar">Registrar</button>
+    <button type="button" data-ir="lista">Pontos</button>
+    <button type="button" data-ir="sobre">Sobre</button>
+  </nav>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

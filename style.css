@@ -1,0 +1,203 @@
+ :root {
+  --verde: #2e7d32;
+  --verde-escuro: #1b5e20;
+  --verde-claro: #e8f5e9;
+  --vermelho: #c62828;
+  --cinza: #455a64;
+  --borda: #cfd8dc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #222;
+  background: #fafafa;
+  padding-bottom: 72px;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--verde);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topo h1 { margin: 0; font-size: 1.25rem; }
+
+.status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: #fff;
+}
+.status.online { color: var(--verde); }
+.status.offline { color: var(--vermelho); }
+
+main { max-width: 560px; margin: 0 auto; padding: 16px; }
+
+.tela { display: none; }
+.tela.ativa { display: block; }
+
+.banner-info {
+  background: #fff3e0;
+  color: #e65100;
+  border: 1px solid #ffe0b2;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.resumo-card {
+  background: var(--verde-claro);
+  border-left: 4px solid var(--verde);
+  padding: 12px;
+  border-radius: 8px;
+  margin: 14px 0;
+}
+.resumo-card p { margin: 0; color: var(--verde-escuro); }
+
+label { display: block; margin-top: 12px; font-weight: 600; font-size: 0.9rem; }
+input, select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  font: inherit;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 2px;
+}
+
+.erro-campo {
+  display: block;
+  color: var(--vermelho);
+  font-size: 0.8rem;
+  margin-top: 4px;
+  min-height: 1em;
+}
+
+.grupo-gps {
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 14px;
+  background: #fff;
+}
+.grupo-gps legend { font-weight: 600; font-size: 0.9rem; padding: 0 6px; }
+
+.linha-coords {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 12px;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--verde);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--verde);
+  cursor: pointer;
+}
+button.primario { background: var(--verde); color: #fff; }
+button.primario:hover { background: var(--verde-escuro); }
+button.secundario { border-color: var(--cinza); color: var(--cinza); }
+
+.info { color: var(--cinza); font-size: 0.85rem; }
+
+#pontos { list-style: none; padding: 0; margin: 12px 0 0; }
+#pontos li {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--verde);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+#pontos h3 { margin: 0 0 6px; font-size: 1rem; }
+#pontos .tag {
+  display: inline-block;
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+#pontos .coords-texto {
+  font-size: 0.78rem;
+  color: var(--cinza);
+  margin: 6px 0 0;
+}
+#pontos .acoes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+#pontos .acoes button {
+  margin: 0;
+  padding: 8px 4px;
+  font-size: 0.78rem;
+}
+#pontos .acoes button.btn-excluir {
+  border-color: var(--vermelho);
+  color: var(--vermelho);
+}
+
+.menu {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background: #fff;
+  border-top: 1px solid var(--borda);
+  z-index: 10;
+}
+.menu button {
+  margin: 0;
+  border: 0;
+  border-top: 3px solid transparent;
+  border-radius: 0;
+  padding: 14px 4px;
+  font-size: 0.85rem;
+  color: var(--cinza);
+}
+.menu button.ativo {
+  color: var(--verde);
+  border-top-color: var(--verde);
+  background: var(--verde-claro);
+}
+
+.aviso {
+  position: fixed;
+  bottom: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #263238;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  z-index: 20;
+  max-width: 90%;
+  text-align: center;
+}
