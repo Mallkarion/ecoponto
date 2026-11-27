@@ -1,0 +1,27 @@
+{
+  "categorias": [
+    "Eletrônicos",
+    "Pilhas e baterias",
+    "Papel e papelão",
+    "Plástico e metal",
+    "Vidro"
+  ],
+  "pontosIniciais": [
+    {
+      "id": 1700000000001,
+      "nome": "Ecoponto Praça da Bíblia (Exemplo)",
+      "tipo": "Eletrônicos",
+      "obs": "Coleta de celulares antigos, cabos e pequenos eletrodomésticos.",
+      "lat": -10.885312,
+      "lng": -61.951644
+    },
+    {
+      "id": 1700000000002,
+      "nome": "Ponto de Coleta Centro (Exemplo)",
+      "tipo": "Pilhas e baterias",
+      "obs": "Urna coletora na entrada principal em horário comercial.",
+      "lat": -10.882105,
+      "lng": -61.94821
+    }
+  ]
+}
